@@ -1,0 +1,17 @@
+{
+  "name": "risk-cosigner",
+  "version": "0.1.0",
+  "description": "A co-signer for AI trading agents on Solana: before any swap, checks the mint onchain, holders and honeypot flags from CoinGecko, pool age and the exit through Jupiter, then answers GO, CAP or NO with an unsigned swap for the approved size. MCP server, no dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "main": "src/cosign.ts",
+  "exports": { ".": "./src/cosign.ts" },
+  "bin": { "risk-cosigner": "src/mcp.ts" },
+  "scripts": {
+    "cosign": "node src/cli.ts",
+    "mcp": "node src/mcp.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "keywords": ["solana", "mcp", "ai-agents", "coingecko", "jupiter", "risk", "token-2022"]
+}
