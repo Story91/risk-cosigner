@@ -61,6 +61,8 @@ export interface TokenInfo {
 
 export interface PoolTrade {
   at: number
+  /** Block number; on Solana, the slot. */
+  slot: number
   txHash: string
   wallet: string
   kind: 'buy' | 'sell'
@@ -215,6 +217,7 @@ export class CoinGeckoOnchain {
       const a = t.attributes
       return {
         at: Date.parse(a.block_timestamp),
+        slot: num(a.block_number),
         txHash: a.tx_hash,
         wallet: a.tx_from_address,
         kind: a.kind === 'sell' ? 'sell' : 'buy',
